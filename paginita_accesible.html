@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Paginita Accesible</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Enlace de salto -->
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <header>
+    <div class="header-container">
+      <img src="logo.png" alt="Logotipo de la organización" class="logo" />
+      <h1>Nombre del sitio accesible</h1>
+    </div>
+  </header>
+
+  <nav aria-label="Navegación principal">
+    <ul>
+      <li><a href="index.html" aria-current="page">Inicio</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <section aria-labelledby="introduccion">
+      <h2 id="introduccion">Introducción</h2>
+      <p>Breve texto introductorio con contraste suficiente y estructura accesible.</p>
+
+      <article>
+        <h3>Ejemplo de imagen</h3>
+        <img src="hero.jpg" alt="Personas trabajando en equipo en una oficina" class="hero-image" />
+      </article>
+
+      <article>
+        <h3>Tabla de ejemplo</h3>
+        <div class="table-wrapper" aria-labelledby="tabla-caption">
+          <table>
+            <caption id="tabla-caption">Datos de ejemplo por categoría</caption>
+            <thead>
+              <tr>
+                <th scope="col">Categoría</th>
+                <th scope="col">Valor A</th>
+                <th scope="col">Valor B</th>
+                <th scope="col">Observaciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Fila 1</th>
+                <td>123</td>
+                <td>456</td>
+                <td>Sin observaciones</td>
+              </tr>
+              <tr>
+                <th scope="row">Fila 2</th>
+                <td>789</td>
+                <td>012</td>
+                <td>Revisar datos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article>
+        <h3>Formulario de contacto</h3>
+        <form action="/enviar" method="post" novalidate aria-describedby="form-desc">
+          <p id="form-desc" class="visually-hidden">Formulario para enviar consultas al sitio.</p>
+
+          <div class="form-group">
+            <label for="nombre">Nombre <span class="required" aria-hidden="true">*</span></label>
+            <input id="nombre" name="nombre" type="text" required aria-required="true"
+                   aria-describedby="nombre-help"
+                   title="Campo para ingresar su nombre completo">
+            <span id="nombre-help" class="help-text">Ingrese su nombre completo.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo electrónico <span class="required" aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" required aria-required="true"
+                   aria-describedby="email-help"
+                   title="Campo para ingresar su correo electrónico">
+            <span id="email-help" class="help-text">Usa el formato ejemplo@dominio.com.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5"
+                      aria-describedby="mensaje-help"
+                      title="Campo para escribir su mensaje o consulta"></textarea>
+            <span id="mensaje-help" class="help-text">Describe brevemente tu consulta.</span>
+          </div>
+
+          <button class="submit-button" type="submit">Enviar</button>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div>
+        <h3>Contacto</h3>
+        <address>
+          Calle Falsa 123<br>
+          Ciudad, País<br>
+          <a href="mailto:info@ejemplo.com">info@ejemplo.com</a>
+        </address>
+      </div>
+
+      <div>
+        <h3>Enlaces</h3>
+        <ul>
+          <li><a href="privacidad.html">Política de privacidad</a></li>
+          <li><a href="accesibilidad.html">Declaración de accesibilidad</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        © 2025 Organización. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
